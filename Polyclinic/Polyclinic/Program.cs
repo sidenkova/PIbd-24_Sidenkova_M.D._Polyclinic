@@ -1,11 +1,14 @@
+using PdfSharp;
 using Polyclinic.Data;
 using Polyclinic.Forms;
+using Polyclinic.Reports;
+using Polyclinic.Reports;
 using Polyclinic.Repositories;
 using Polyclinic.Repositories.Implementations;
-using Unity;
-using Unity.Lifetime;
 using Serilog;
 using Serilog.Events;
+using Unity;
+using Unity.Lifetime;
 
 namespace Polyclinic
 {
@@ -14,6 +17,8 @@ namespace Polyclinic
         [STAThread]
         static void Main()
         {
+            PdfSharpLicense.SetAgplLicense();
+
             Log.Logger = new LoggerConfiguration().WriteTo.File("Logs/log.txt", rollingInterval: RollingInterval.Day).CreateLogger();
             ApplicationConfiguration.Initialize();
             Application.Run(CreateContainer().Resolve<FormMain>());
@@ -29,6 +34,9 @@ namespace Polyclinic
             container.RegisterType<IVisitRepository, VisitRepository>();
             container.RegisterType<ISickLeaveRepository, SickLeaveRepository>();
             container.RegisterType<IPatientDoctorRepository, PatientDoctorRepository>();
+            container.RegisterType<ReportWord>();
+            container.RegisterType<ReportExcel>();
+            container.RegisterType<ReportPdf>();
             return container;
         }
     }
