@@ -27,5 +27,19 @@ namespace Polyclinic.Forms
         private void посещенияToolStripMenuItem_Click(object sender, EventArgs e) => _container.Resolve<FormVisits>().ShowDialog();
         private void больничныеToolStripMenuItem_Click(object sender, EventArgs e) => _container.Resolve<FormSickLeaves>().ShowDialog();
         private void связкаПациентВрачToolStripMenuItem_Click(object sender, EventArgs e) => _container.Resolve<FormPatientDoctors>().ShowDialog();
+        private void wordОтчетToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _container.Resolve<FormReportWord>().ShowDialog();
+        }
+
+        private void excelОтчетToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _container.Resolve<FormReportExcel>().ShowDialog();
+        }
+
+        private void pdfОтчетToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _container.Resolve<FormReportPdf>().ShowDialog();
+        }
     }
 }

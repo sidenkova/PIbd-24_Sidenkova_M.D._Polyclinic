@@ -13,6 +13,9 @@
         private ToolStripMenuItem больничныеToolStripMenuItem;
         private ToolStripMenuItem связкаПациентВрачToolStripMenuItem;
         private ToolStripMenuItem отчетыToolStripMenuItem;
+        private ToolStripMenuItem wordОтчетToolStripMenuItem;
+        private ToolStripMenuItem excelОтчетToolStripMenuItem;
+        private ToolStripMenuItem pdfОтчетToolStripMenuItem;
 
         protected override void Dispose(bool disposing)
         {
@@ -32,6 +35,9 @@
             this.больничныеToolStripMenuItem = new ToolStripMenuItem();
             this.связкаПациентВрачToolStripMenuItem = new ToolStripMenuItem();
             this.отчетыToolStripMenuItem = new ToolStripMenuItem();
+            this.wordОтчетToolStripMenuItem = new ToolStripMenuItem();
+            this.excelОтчетToolStripMenuItem = new ToolStripMenuItem();
+            this.pdfОтчетToolStripMenuItem = new ToolStripMenuItem();
 
             this.menuStrip1.Items.AddRange(new ToolStripItem[] {
                 this.справочникиToolStripMenuItem,
@@ -71,7 +77,20 @@
             this.связкаПациентВрачToolStripMenuItem.Text = "Закрепление (Пациент-Врач)";
             this.связкаПациентВрачToolStripMenuItem.Click += new System.EventHandler(this.связкаПациентВрачToolStripMenuItem_Click);
 
+            this.отчетыToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] {
+                this.wordОтчетToolStripMenuItem,
+                this.excelОтчетToolStripMenuItem,
+                this.pdfОтчетToolStripMenuItem});
             this.отчетыToolStripMenuItem.Text = "Отчеты";
+
+            this.wordОтчетToolStripMenuItem.Text = "Справочники (Word)";
+            this.wordОтчетToolStripMenuItem.Click += new System.EventHandler(this.wordОтчетToolStripMenuItem_Click);
+
+            this.excelОтчетToolStripMenuItem.Text = "Операции (Excel)";
+            this.excelОтчетToolStripMenuItem.Click += new System.EventHandler(this.excelОтчетToolStripMenuItem_Click);
+
+            this.pdfОтчетToolStripMenuItem.Text = "Диаграмма (PDF)";
+            this.pdfОтчетToolStripMenuItem.Click += new System.EventHandler(this.pdfОтчетToolStripMenuItem_Click);
 
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.menuStrip1);
