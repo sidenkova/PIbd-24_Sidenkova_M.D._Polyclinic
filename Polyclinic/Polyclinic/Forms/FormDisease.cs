@@ -17,7 +17,12 @@ namespace Polyclinic.Forms
         private readonly IDiseaseRepository _repository;
         private int? _diseaseId;
 
-        public FormDisease(IDiseaseRepository repository) { InitializeComponent(); _repository = repository; }
+        public FormDisease(IDiseaseRepository repository)
+        {
+            InitializeComponent();
+            _repository = repository;
+        }
+
         public void SetDiseaseId(int value)
         {
             var disease = _repository.ReadDiseaseById(value);
@@ -26,6 +31,7 @@ namespace Polyclinic.Forms
             textBoxCode.Text = disease.Code;
             _diseaseId = value;
         }
+
         private void buttonSave_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(textBoxName.Text) || string.IsNullOrWhiteSpace(textBoxCode.Text))
@@ -51,6 +57,7 @@ namespace Polyclinic.Forms
                 MessageBox.Show("Ошибка при сохранении: " + errorMsg, "Ошибка БД", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
         private void buttonCancel_Click(object sender, EventArgs e) => Close();
     }
 }

@@ -20,9 +20,18 @@ namespace Polyclinic.Forms
 
         public FormPatientDoctor(IPatientDoctorRepository linkRepo, IPatientRepository patientRepo, IDoctorRepository doctorRepo)
         {
-            InitializeComponent(); _linkRepo = linkRepo; _patientRepo = patientRepo; _doctorRepo = doctorRepo;
-            comboBoxPatient.DataSource = _patientRepo.ReadPatients(); comboBoxPatient.DisplayMember = "FullName"; comboBoxPatient.ValueMember = "Id";
-            comboBoxDoctor.DataSource = _doctorRepo.ReadDoctors(); comboBoxDoctor.DisplayMember = "FullName"; comboBoxDoctor.ValueMember = "Id";
+            InitializeComponent();
+            _linkRepo = linkRepo;
+            _patientRepo = patientRepo;
+            _doctorRepo = doctorRepo;
+
+            comboBoxPatient.DataSource = _patientRepo.ReadPatients().ToList();
+            comboBoxPatient.DisplayMember = "FullName";
+            comboBoxPatient.ValueMember = "Id";
+
+            comboBoxDoctor.DataSource = _doctorRepo.ReadDoctors().ToList();
+            comboBoxDoctor.DisplayMember = "FullName";
+            comboBoxDoctor.ValueMember = "Id";
         }
 
         private void buttonSave_Click(object sender, EventArgs e)
